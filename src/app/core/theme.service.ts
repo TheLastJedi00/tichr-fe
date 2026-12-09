@@ -6,8 +6,8 @@ const STORAGE_KEY = 'tichr-theme';
 
 /** Cor da barra do navegador mobile (meta theme-color) por tema — espelha --bg. */
 const THEME_COLOR: Record<Theme, string> = {
-  light: '#f8fafc',
-  dark: '#0f172a',
+  light: '#f4f7ff',
+  dark: '#0b1430',
 };
 
 @Injectable({ providedIn: 'root' })

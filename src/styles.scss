@@ -39,17 +39,34 @@
   /* Títulos curtos de destaque (landing, cabeçalhos de jogo). */
   --font-display: 'Unbounded', var(--font-family);
 
-  /* Tema claro (Slate / Azul) */
-  --bg: #f8fafc; /* slate-50 */
-  --surface: #ffffff;
-  --surface-alt: #f1f5f9; /* slate-100 */
-  --border: #cbd5e1; /* slate-300 */
-  --text: #0f172a; /* slate-900 */
-  --text-muted: #64748b; /* slate-500 */
+  /* Identidade (spec 039): "a sala vira partida". Paleta-base fixa, igual nos
+     dois temas; os tokens semânticos abaixo (--bg, --surface…) mudam por tema. */
+  --projecao: #0b1430; /* a luz apagada da sala com o telão aceso */
+  --projecao-2: #16224d;
+  --luz-do-dia: #f4f7ff;
+  --tinta: #131a3a;
+  --placar: #ffb020; /* XP, conquistas, pódio, CTA de destaque */
+  --placar-ink: #2a1a00; /* texto sobre --placar (9,2:1) */
+  --sinal: #39ff88; /* só Isolateus e "ao vivo" */
 
-  --primary: #2563eb; /* blue-600 */
-  --primary-hover: #1d4ed8; /* blue-700 */
+  /* Tema claro (Luz do dia / Azul Tichr). Contraste AA conferido na spec 039. */
+  --bg: #f4f7ff;
+  --surface: #ffffff;
+  --surface-alt: #e9eefb;
+  --border: #c9d3ea;
+  --text: #131a3a;
+  --text-muted: #4f5b7d;
+
+  --primary: #2563eb; /* Azul Tichr: o mesmo do logo */
+  --primary-hover: #1d4ed8;
   --primary-contrast: #ffffff;
+
+  /* Profundidade (a regra flat foi revogada na spec 039). */
+  --shadow-sm: 0 1px 2px rgba(19, 26, 58, 0.08), 0 1px 1px rgba(19, 26, 58, 0.04);
+  --shadow-md: 0 8px 24px -8px rgba(19, 26, 58, 0.18), 0 2px 6px rgba(19, 26, 58, 0.06);
+  --shadow-lg: 0 24px 60px -20px rgba(11, 20, 48, 0.35);
+  --glow-primary: 0 8px 28px -6px color-mix(in srgb, var(--primary) 55%, transparent);
+  --grad-primary: linear-gradient(135deg, #2563eb 0%, #153885 100%); /* o gradiente do logo */
 
   --danger: #dc2626; /* red-600 */
   --success: #16a34a; /* green-600 */
@@ -63,20 +80,25 @@
   --nivel-platina: #a78bfa;
 
   --radius: 8px;
+  --radius-lg: 16px;
 }
 
-/* Tema escuro */
+/* Tema escuro (Projeção) */
 html[data-theme='dark'] {
-  --bg: #0f172a; /* slate-900 */
-  --surface: #1e293b; /* slate-800 */
-  --surface-alt: #334155; /* slate-700 */
-  --border: #475569; /* slate-600 */
-  --text: #f1f5f9; /* slate-100 */
-  --text-muted: #94a3b8; /* slate-400 */
+  --bg: #0b1430;
+  --surface: #131e42;
+  --surface-alt: #1d2a55;
+  --border: #2e3f74;
+  --text: #eef2ff;
+  --text-muted: #9aa6c8;
 
-  --primary: #3b82f6; /* blue-500 */
-  --primary-hover: #60a5fa; /* blue-400 */
-  --primary-contrast: #0f172a;
+  --primary: #4f8bff;
+  --primary-hover: #7aa7ff;
+  --primary-contrast: #0b1430;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 28px -10px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 28px 70px -24px rgba(0, 0, 0, 0.75);
 
   --danger: #ef4444; /* red-500 */
   --success: #22c55e; /* green-500 */
