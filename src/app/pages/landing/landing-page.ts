@@ -187,6 +187,80 @@ const CICLO_MS = 12_000;
       </div>
     </section>
 
+    <!-- ===== Os jogos: um palco por jogo ===== -->
+    <section id="jogos" class="jogos">
+      <div class="container jogos__intro">
+        <h2>Três jogos, a mesma sala</h2>
+        <p>
+          Cada um tem a sua mecânica, mas o palco é o mesmo: o telão para a turma toda e o
+          celular na mão de cada aluno. Ninguém instala nada.
+        </p>
+      </div>
+
+      @for (j of jogos; track j.id; let i = $index) {
+        <article
+          class="palco palco--{{ j.id }}"
+          [class.palco--invertido]="i % 2 === 1"
+          appVisivel
+          (visivel)="marcarVisivel(j.id, $event)"
+          [attr.aria-labelledby]="'palco-' + j.id"
+        >
+          <div class="container palco__grade">
+            <div class="palco__cena">
+              @switch (j.id) {
+                @case ('qlick') {
+                  <app-previa-qlick
+                    [pausada]="pausados().has('qlick')"
+                    [visivel]="visiveis().has('qlick')"
+                    (alternarPausa)="alternarPalco('qlick')"
+                  />
+                }
+                @case ('wor') {
+                  <app-previa-wor
+                    [pausada]="pausados().has('wor')"
+                    [visivel]="visiveis().has('wor')"
+                    (alternarPausa)="alternarPalco('wor')"
+                  />
+                }
+                @case ('isolateus') {
+                  <app-previa-isolateus
+                    [pausada]="pausados().has('isolateus')"
+                    [visivel]="visiveis().has('isolateus')"
+                    (alternarPausa)="alternarPalco('isolateus')"
+                  />
+                }
+              }
+            </div>
+            <div class="palco__texto">
+              <div class="palco__marca">
+                <app-game-logo [game]="j.id" [size]="48" />
+                <div>
+                  <h3 [id]="'palco-' + j.id">{{ j.nome }}</h3>
+                  <span class="palco__genero">{{ j.genero }}</span>
+                </div>
+              </div>
+              <p class="palco__pitch">{{ j.pitch }}</p>
+              <div class="palco__colunas">
+                <div>
+                  <h4>No telão</h4>
+                  <ul>
+                    @for (t of j.telao; track t) { <li>{{ t }}</li> }
+                  </ul>
+                </div>
+                <div>
+                  <h4>No celular do aluno</h4>
+                  <ul>
+                    @for (c of j.celular; track c) { <li>{{ c }}</li> }
+                  </ul>
+                </div>
+              </div>
+              <p class="palco__prof">{{ j.professor }}</p>
+            </div>
+          </div>
+        </article>
+      }
+    </section>
+
     <!-- ===== CTA final ===== -->
     <section class="final">
       <div class="container">
