@@ -155,6 +155,23 @@ a {
   }
 }
 
+/* ===== Prévias dos jogos na landing (spec 039) ===== */
+/* Globais porque precisam alcançar o conteúdo projetado de cada cena (o CSS do
+   componente é encapsulado). Cada cena desenha o seu QUADRO ESTÁTICO no estilo-base
+   dos elementos e o movimento só nos keyframes: sem animação, fica o quadro. */
+.previa-parada,
+.previa-parada * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .previa-cena,
+  .previa-cena * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* ===== Componentes globais ===== */
 /* Desde a spec 039 com profundidade: sombra suave, glow no hover e foco
    visível. Tamanhos e espaçamentos não mudaram (as telas internas dependem). */
