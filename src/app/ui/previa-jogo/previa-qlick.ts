@@ -8,7 +8,8 @@ import { MolduraPrevia } from './moldura-previa';
  * na B → revelação (a certa brilha, as erradas apagam) → "Acertou! +950" no
  * celular → pódio. Quadro estático (reduced-motion): a revelação.
  *
- * Cores das alternativas = as do jogo (A vermelho, B azul, C âmbar, D verde).
+ * Cores das alternativas = as do jogo (A vermelho, B azul, C âmbar, D verde), um
+ * tom mais escuro para o texto branco ter contraste AA.
  */
 @Component({
   selector: 'app-previa-qlick',
@@ -73,10 +74,11 @@ import { MolduraPrevia } from './moldura-previa';
 
     :host {
       display: block;
-      --qk-a: #ef4444;
-      --qk-b: #3b82f6;
-      --qk-c: #f59e0b;
-      --qk-d: #22c55e;
+      /* As cores das alternativas do jogo, um tom abaixo para o branco passar AA. */
+      --qk-a: #dc2626;
+      --qk-b: #2563eb;
+      --qk-c: #b45309;
+      --qk-d: #15803d;
       --dur: 12s;
     }
 

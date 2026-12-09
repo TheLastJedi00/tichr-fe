@@ -988,7 +988,8 @@ const CICLO_MS = 12_000;
     .xp__marcos span {
       position: absolute;
       transform: translateX(-50%);
-      color: var(--cor);
+      /* Clareado: o bronze puro fica abaixo de 4,5:1 sobre a Projeção. */
+      color: color-mix(in srgb, var(--cor) 80%, #fff);
       white-space: nowrap;
     }
     .xp__marcos span:first-child {

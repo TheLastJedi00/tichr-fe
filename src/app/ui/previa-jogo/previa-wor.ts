@@ -261,7 +261,7 @@ const CASTELO: ReadonlyArray<readonly [number, number, number, number, string]> 
     .cel__eq {
       align-self: flex-start;
       padding: 1.5cqw 4cqw;
-      background: var(--azul);
+      background: #2563eb;
       color: #fff;
       font-weight: 600;
       font-size: 7.5cqw;
