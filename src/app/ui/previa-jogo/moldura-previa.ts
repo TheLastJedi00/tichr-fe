@@ -47,7 +47,7 @@ import { Icon } from '../icon/icon';
     .moldura {
       position: relative;
       margin: 0;
-      padding: 0 8% 9% 0;
+      padding: 0 15% 8% 0;
     }
     .telao {
       position: relative;
@@ -70,7 +70,7 @@ import { Icon } from '../icon/icon';
       position: absolute;
       right: 0;
       bottom: 0;
-      width: 26%;
+      width: 22%;
       padding: 1.6% 1.4%;
       border-radius: clamp(14px, 2.4vw, 28px);
       background: #0a0f22;
