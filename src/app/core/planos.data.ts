@@ -83,7 +83,7 @@ export const PLANOS: readonly Plano[] = [
       'Tudo do Mestre',
       'Portal do aluno com acesso via PIN',
       'Gamificação: ranking, XP e evolução da turma',
-      'Ecossistema de jogos (Tichr Qlick e Tichr Wor)',
+      'Ecossistema de jogos (Tichr Qlick, Tichr Wor e Tichr Isolateus)',
       'Engajamento gamificado multiplayer',
     ],
   },

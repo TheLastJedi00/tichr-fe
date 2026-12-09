@@ -341,6 +341,57 @@ const CICLO_MS = 12_000;
       </div>
     </section>
 
+    <!-- ===== Planos ===== -->
+    <section id="planos" class="planos">
+      <div class="container">
+        <h2>Comece grátis. Os jogos estão no PhD.</h2>
+        <p class="planos__lead">
+          Crie a conta sem cartão e conheça o Tichr. Quando quiser jogar com a turma, mude
+          para o PhD.
+        </p>
+        <div class="planos__lista">
+          @for (p of planos; track p.plano) {
+            <article class="plano" [class.plano--phd]="p.plano === 'PHD'">
+              @if (p.plano === 'PHD') {
+                <span class="plano__selo"><app-icon name="game" [size]="14" /> Libera os jogos</span>
+              }
+              <h3 class="plano__nome">{{ p.nome }}</h3>
+              <p class="plano__preco">
+                <strong>{{ p.preco }}</strong>
+                @if (p.periodo) { <span>{{ p.periodo }}</span> }
+              </p>
+              <p class="plano__pitch">{{ p.pitch }}</p>
+              <button class="plano__ver" type="button" (click)="abrirPlano(p)">Ver o que inclui</button>
+              <a
+                class="plano__cta"
+                [class.btn-placar]="p.plano === 'PHD'"
+                [class.btn-outline]="p.plano !== 'PHD'"
+                routerLink="/cadastro"
+                [queryParams]="{ plano: p.plano }"
+              >
+                {{ p.cta }}
+              </a>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="faq">
+      <div class="container container--estreito">
+        <h2>Perguntas de quem vai jogar com a turma</h2>
+        <div class="faq__lista">
+          @for (f of faqs; track f.q) {
+            <details class="faq__item">
+              <summary>{{ f.q }}</summary>
+              <p>{{ f.a }}</p>
+            </details>
+          }
+        </div>
+      </div>
+    </section>
+
     <!-- ===== CTA final ===== -->
     <section class="final">
       <div class="container">
