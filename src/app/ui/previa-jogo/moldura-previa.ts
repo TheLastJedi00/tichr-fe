@@ -47,7 +47,8 @@ import { Icon } from '../icon/icon';
     .moldura {
       position: relative;
       margin: 0;
-      padding: 0 15% 8% 0;
+      /* O fundo reserva a faixa do botão de pausa (44 px) em qualquer largura. */
+      padding: 0 15% max(8%, 54px) 0;
     }
     .telao {
       position: relative;
