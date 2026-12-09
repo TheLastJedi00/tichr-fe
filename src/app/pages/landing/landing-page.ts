@@ -261,6 +261,86 @@ const CICLO_MS = 12_000;
       }
     </section>
 
+    <!-- ===== Como a turma entra (é uma sequência de verdade) ===== -->
+    <section class="entrada">
+      <div class="container">
+        <h2>Da chamada ao primeiro ponto em um minuto</h2>
+        <ol class="passos">
+          <li class="passo">
+            <span class="passo__n">1</span>
+            <h3>Você abre a partida no telão</h3>
+            <p>O PIN da turma aparece grande, para todo mundo ver.</p>
+            <div class="passo__vis passo__vis--telao" aria-hidden="true">
+              <span>PIN da turma</span>
+              <b>12</b>
+            </div>
+          </li>
+          <li class="passo">
+            <span class="passo__n">2</span>
+            <h3>O aluno entra pelo celular</h3>
+            <p>Seu &#64;usuário, o PIN da turma e o PIN dele, de 2 dígitos. Sem conta e sem e-mail.</p>
+            <div class="passo__vis" aria-hidden="true">
+              <span class="pin"><i>1</i><i>2</i></span>
+              <span class="pin pin--eu"><i>0</i><i>5</i></span>
+            </div>
+          </li>
+          <li class="passo">
+            <span class="passo__n">3</span>
+            <h3>A partida começa</h3>
+            <p>Quando você mandar, ou sozinha quando o cronômetro de entrada zerar.</p>
+            <div class="passo__vis passo__vis--lobby" aria-hidden="true">
+              <span>28 na sala</span>
+              <span class="lobby-pontos"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Progresso: o que liga os jogos ===== -->
+    <section class="progresso" appVisivel (visivel)="progressoVisto.set(progressoVisto() || $event)">
+      <div class="container progresso__grade">
+        <div class="progresso__texto">
+          <h2>Cada jogada vira XP</h2>
+          <p>
+            Os pontos de todos os jogos caem no mesmo ranking da turma. Trabalhos avaliados
+            também contam. Quem calcula é o servidor, não o celular do aluno, então o placar
+            é justo.
+          </p>
+          <ul class="progresso__lista">
+            <li><app-icon name="medal" [size]="18" /> Níveis de Bronze a Platina, com os limites que você definir</li>
+            <li><app-icon name="trophy" [size]="18" /> Ranking da turma e medalhas no pódio de cada partida</li>
+            <li><app-icon name="sparkles" [size]="18" /> Hall da Fama: quando a turma encerra, o ranking final fica guardado</li>
+          </ul>
+        </div>
+
+        <div class="cartao" [class.is-visto]="progressoVisto()" aria-label="Exemplo: a aluna Duda com 2.340 de XP, nível Diamante, em 1º lugar na turma">
+          <div class="cartao__topo">
+            <span class="cartao__avatar" aria-hidden="true">D</span>
+            <div>
+              <strong>Duda</strong>
+              <span class="cartao__nivel">Diamante</span>
+            </div>
+            <span class="cartao__pos">1º da turma</span>
+          </div>
+          <div class="xp" aria-hidden="true">
+            <div class="xp__trilho"><span class="xp__fill"></span></div>
+            <div class="xp__marcos">
+              @for (n of niveis; track n.nome) {
+                <span [style.left.%]="n.pct" [style.--cor]="n.cor">{{ n.nome }}</span>
+              }
+            </div>
+          </div>
+          <span class="cartao__total">2.340 XP</span>
+          <ul class="ganhos" aria-hidden="true">
+            <li><app-game-logo game="qlick" [size]="20" /> Qlick: 2 acertos seguidos <b>+950</b></li>
+            <li><app-game-logo game="wor" [size]="20" /> Wor: bônus de quem derrubou o castelo <b>+300</b></li>
+            <li><span class="ganhos__ic"><app-icon name="book" [size]="13" /></span> Trabalho avaliado com nota 9 <b>+90</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== CTA final ===== -->
     <section class="final">
       <div class="container">
