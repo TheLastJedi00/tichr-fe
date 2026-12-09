@@ -1,21 +1,72 @@
 /* Estilos globais do Tichr */
 
+/* ===== Fonte de destaque (spec 039) ===== */
+/* Unbounded (OFL), auto-hospedada em public/fonts como as fontes pixel. Só
+   títulos curtos: o 800 é a cara de jogo da marca; o texto segue em Inter. */
+@font-face {
+  font-family: 'Unbounded';
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/unbounded-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/unbounded-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/unbounded-latin-ext-800-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/unbounded-latin-800-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ===== Design tokens ===== */
 :root {
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     sans-serif;
+  /* Títulos curtos de destaque (landing, cabeçalhos de jogo). */
+  --font-display: 'Unbounded', var(--font-family);
 
-  /* Tema claro (Slate / Azul) */
-  --bg: #f8fafc; /* slate-50 */
+  /* Identidade (spec 039): "a sala vira partida". Paleta-base fixa, igual nos
+     dois temas; os tokens semânticos abaixo (--bg, --surface…) mudam por tema. */
+  --projecao: #0b1430; /* a luz apagada da sala com o telão aceso */
+  --projecao-2: #16224d;
+  --luz-do-dia: #f4f7ff;
+  --tinta: #131a3a;
+  --placar: #ffb020; /* XP, conquistas, pódio, CTA de destaque */
+  --placar-ink: #2a1a00; /* texto sobre --placar (9,2:1) */
+  --sinal: #39ff88; /* só Isolateus e "ao vivo" */
+
+  /* Tema claro (Luz do dia / Azul Tichr). Contraste AA conferido na spec 039. */
+  --bg: #f4f7ff;
   --surface: #ffffff;
-  --surface-alt: #f1f5f9; /* slate-100 */
-  --border: #cbd5e1; /* slate-300 */
-  --text: #0f172a; /* slate-900 */
-  --text-muted: #64748b; /* slate-500 */
+  --surface-alt: #e9eefb;
+  --border: #c9d3ea;
+  --text: #131a3a;
+  --text-muted: #4f5b7d;
 
-  --primary: #2563eb; /* blue-600 */
-  --primary-hover: #1d4ed8; /* blue-700 */
+  --primary: #2563eb; /* Azul Tichr: o mesmo do logo */
+  --primary-hover: #1d4ed8;
   --primary-contrast: #ffffff;
+
+  /* Profundidade (a regra flat foi revogada na spec 039). */
+  --shadow-sm: 0 1px 2px rgba(19, 26, 58, 0.08), 0 1px 1px rgba(19, 26, 58, 0.04);
+  --shadow-md: 0 8px 24px -8px rgba(19, 26, 58, 0.18), 0 2px 6px rgba(19, 26, 58, 0.06);
+  --shadow-lg: 0 24px 60px -20px rgba(11, 20, 48, 0.35);
+  --glow-primary: 0 8px 28px -6px color-mix(in srgb, var(--primary) 55%, transparent);
+  --grad-primary: linear-gradient(135deg, #2563eb 0%, #153885 100%); /* o gradiente do logo */
 
   --danger: #dc2626; /* red-600 */
   --success: #16a34a; /* green-600 */
@@ -29,20 +80,25 @@
   --nivel-platina: #a78bfa;
 
   --radius: 8px;
+  --radius-lg: 16px;
 }
 
-/* Tema escuro */
+/* Tema escuro (Projeção) */
 html[data-theme='dark'] {
-  --bg: #0f172a; /* slate-900 */
-  --surface: #1e293b; /* slate-800 */
-  --surface-alt: #334155; /* slate-700 */
-  --border: #475569; /* slate-600 */
-  --text: #f1f5f9; /* slate-100 */
-  --text-muted: #94a3b8; /* slate-400 */
+  --bg: #0b1430;
+  --surface: #131e42;
+  --surface-alt: #1d2a55;
+  --border: #2e3f74;
+  --text: #eef2ff;
+  --text-muted: #9aa6c8;
 
-  --primary: #3b82f6; /* blue-500 */
-  --primary-hover: #60a5fa; /* blue-400 */
-  --primary-contrast: #0f172a;
+  --primary: #4f8bff;
+  --primary-hover: #7aa7ff;
+  --primary-contrast: #0b1430;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 28px -10px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 28px 70px -24px rgba(0, 0, 0, 0.75);
 
   --danger: #ef4444; /* red-500 */
   --success: #22c55e; /* green-500 */
@@ -99,7 +155,26 @@ a {
   }
 }
 
-/* ===== Componentes globais (flat) ===== */
+/* ===== Prévias dos jogos na landing (spec 039) ===== */
+/* Globais porque precisam alcançar o conteúdo projetado de cada cena (o CSS do
+   componente é encapsulado). Cada cena desenha o seu QUADRO ESTÁTICO no estilo-base
+   dos elementos e o movimento só nos keyframes: sem animação, fica o quadro. */
+.previa-parada,
+.previa-parada * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .previa-cena,
+  .previa-cena * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== Componentes globais ===== */
+/* Desde a spec 039 com profundidade: sombra suave, glow no hover e foco
+   visível. Tamanhos e espaçamentos não mudaram (as telas internas dependem). */
 
 .tichr-input {
   width: 100%;
@@ -117,6 +192,10 @@ a {
 
   &::placeholder {
     color: var(--text-muted);
+  }
+
+  &:hover:not(:disabled):not(:focus) {
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
   }
 
   &:focus {
@@ -147,7 +226,18 @@ a {
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
-    color 0.15s ease;
+    color 0.15s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
 
   &:disabled {
     opacity: 0.55;
@@ -160,10 +250,37 @@ a {
   color: var(--primary-contrast);
   background-color: var(--primary);
   border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
 
   &:hover:not(:disabled) {
     background-color: var(--primary-hover);
     border-color: var(--primary-hover);
+    box-shadow: var(--glow-primary);
+  }
+}
+
+/* CTA de destaque (placar dourado): o "começar a jogar" da marca. */
+.btn-placar {
+  @extend %btn-base;
+  color: var(--placar-ink);
+  background-color: var(--placar);
+  border-color: var(--placar);
+  box-shadow: 0 4px 0 #c47f00;
+
+  &:hover:not(:disabled) {
+    background-color: #ffc048;
+    box-shadow:
+      0 4px 0 #c47f00,
+      0 10px 30px -8px color-mix(in srgb, var(--placar) 70%, transparent);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #c47f00;
+  }
+
+  &:focus-visible {
+    outline-color: var(--placar);
   }
 }
 
@@ -176,6 +293,7 @@ a {
   &:hover:not(:disabled) {
     border-color: var(--primary);
     color: var(--primary);
+    background-color: color-mix(in srgb, var(--primary) 6%, transparent);
   }
 }
 

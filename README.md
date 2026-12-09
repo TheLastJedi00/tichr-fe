@@ -42,7 +42,7 @@ O diferencial visível está na **demonstração interativa da landing page** e 
 
 | Rota | Tela | Papel |
 |---|---|---|
-| `/` | **Landing** | Rebranding focado em **gamificação**: hero com mockup do **Tichr Qlick** e um desfile *feature-by-feature* (Qlick, acesso por PIN, ranking/Hall da Fama, equipes, plano de aula e a agenda como apoio), alternando lado no desktop e empilhando no mobile. CTA "Comece grátis agora" → `/cadastro`. Mockups em CSS puro, sem emojis. |
+| `/` | **Landing** | Spec 039, "a aula vira partida": só **gamificação**. Hero escuro com o **telão** alternando as **prévias animadas** do Qlick, do Wor e do Isolateus (seletor de jogo; CSS/SVG em loop de 12 s, sem Phaser nem Firebase), um **palco de largura total por jogo** com o que acontece no telão, no celular e para o professor, "como a turma entra" (PIN 2+2), a camada de **progresso** (XP, níveis, ranking, medalhas, Hall da Fama), planos com o **PhD em destaque**, FAQ dos jogos e CTA final → `/cadastro`. As cenas (`ui/previa-jogo/`) só animam visíveis, têm **botão de pausa** e viram quadro estático com `prefers-reduced-motion`. Agenda, plano de aula e equipes não aparecem na landing. |
 | `/login` | **Login** | Entrada (email/senha) — MVP *invite-only*. Traz o atalho **"Entrar como aluno"** → `/entrar`. |
 | `/entrar` | **Entrar como aluno** *(pública)* | Jornada em etapas: busca do **@usuário do professor** (avatar + nome) → turma → **PIN da turma** → nome → **PIN do aluno** (slots dinâmicos 2/6-4 díg). Traz também o **🏆 Hall da Fama**: turmas encerradas com o **ranking final, sem PIN**. |
 | `/dashboard` | **Dashboard** | Recepção: saudação por horário, **próxima aula** em destaque, **grade de Acesso Rápido** (espelha o menu lateral, mobile-first) e o gatilho de "Exceção". Enriquecido com o **plano de aula** (contexto/tópico) e o aviso de Qlick. |
@@ -119,7 +119,7 @@ gradiente quase transparente na cor do seu nível (Bronze, Prata, Ouro, Diamante
 Diamante e Platina brilham em volta do card, e a Platina tem um reflexo metálico no fundo e no
 texto do nível. Ao ordenar pela pontuação, a lista mostra a **colocação** no estilo de partida
 ranqueada (medalhas ouro/prata/bronze no top 3, depois 4º, 5º…), na mesma ordem do ranking do
-portal. É a única exceção ao design flat do app.
+portal.
 
 ### Portal do aluno (Plano PhD)
 
@@ -646,9 +646,15 @@ lateral, o **card de upsell** ao atingir o limite do plano, o selo **Beta** no h
 - **Smart vs. Dumb:** as *Pages* detêm estado e chamam os serviços; os componentes de UI
   (`app-card`, `app-icon`, `app-modal`, `app-spinner`, `app-turma-form`, …) só recebem
   `@Input` e emitem `@Output`.
-- **Design system flat:** fonte **Inter**, paleta *Slate/Azul* via **CSS Variables**
-  (claro/escuro), bordas sólidas, sem gradientes nem sombras esfumaçadas. Classes globais
-  `.tichr-input`, `.btn-primary`, `.btn-outline` no `styles.scss`.
+- **Design system (identidade da spec 039):** texto em **Inter**, títulos de destaque em
+  **Unbounded** 600/800 (`--font-display`, auto-hospedada em `public/fonts`). Paleta-base
+  **Projeção** `#0b1430`, **Luz do dia** `#f4f7ff`, **Tinta** `#131a3a`, **Azul Tichr**
+  `#2563eb`, **Placar** `#ffb020` (XP/conquistas/CTA) e **Sinal** `#39ff88` (Isolateus), com os
+  tokens semânticos (`--bg`, `--surface`, `--primary`…) por tema via **CSS Variables**, contraste
+  AA conferido. **A regra flat foi revogada:** gradiente, glow e sombras suaves são permitidos
+  (`--shadow-sm/md/lg`, `--glow-primary`, `--grad-primary`). Classes globais `.tichr-input`,
+  `.btn-primary`, `.btn-outline` e `.btn-placar` no `styles.scss`; `.previa-parada` e a regra
+  de reduced-motion das prévias também são globais.
 - **Backend como fonte, Firebase só-leitura no Qlick:** o app fala com a **API do backend**,
   que é o dono das credenciais e o **intermediário do login** — toda **escrita** passa por
   ela. A **única** exceção é o **Tichr Qlick**, que reintroduz o **Firebase JS SDK apenas

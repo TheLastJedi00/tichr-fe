@@ -18,6 +18,18 @@ export interface VersaoChangelog {
  */
 export const CHANGELOG: VersaoChangelog[] = [
   {
+    versao: 'v0.46.0',
+    data: '2026-12-08',
+    titulo: 'Nova página inicial e visual renovado',
+    itens: [
+      { categoria: 'Nova feature', texto: 'Página inicial nova, focada nos jogos: o telão mostra uma prévia animada do Tichr Qlick, do Tichr Wor e do Tichr Isolateus, e cada jogo tem a sua seção contando o que acontece no telão e no celular do aluno.' },
+      { categoria: 'Nova feature', texto: 'As prévias têm botão de pausar e ficam paradas para quem desativou as animações no sistema.' },
+      { categoria: 'Melhoria', texto: 'Visual renovado em todo o app: novas cores nos temas claro e escuro, títulos com fonte nova e botões com mais profundidade.' },
+      { categoria: 'Melhoria', texto: 'Novo link "Sou aluno" no topo da página inicial, direto para a entrada do portal.' },
+      { categoria: 'Correção', texto: 'O plano PhD agora lista o Tichr Isolateus entre os jogos incluídos.' },
+    ],
+  },
+  {
     versao: 'v0.45.1',
     data: '2026-11-25',
     titulo: 'Trabalhos valendo mais pontos',
